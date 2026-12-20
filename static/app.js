@@ -11,6 +11,9 @@ function app() {
     publicMode: false,
     // Anzeigename (ENV OPENKNXVIEWER_TITLE), z. B. um eine interne Instanz zu unterscheiden
     appTitle: 'Open-KNXViewer',
+    // Optionaler Rück-Link oben links (ENV OPENKNXVIEWER_BACK_URL / _BACK_LABEL)
+    backUrl: '',
+    backLabel: 'Zurück',
     // UI theme — 'default' (Tailwind-Standard) | 'voltlogik' (Anthrazit + Kupfer)
     // Reihenfolge: localStorage (explizite User-Wahl) → Server-Default (ENV OPENKNXVIEWER_THEME) → 'default'
     theme: (typeof localStorage !== 'undefined' && localStorage.getItem('openknxviewer-theme')) || 'default',
@@ -199,6 +202,7 @@ function app() {
         const mode = await res.json();
         this.publicMode = mode.public ?? false;
         if (mode.title) this.appTitle = mode.title;
+        if (mode.back_url) { this.backUrl = mode.back_url; this.backLabel = mode.back_label || 'Zurück'; }
         // Server-Default-Theme (aus ENV OPENKNXVIEWER_THEME) nur dann übernehmen,
         // wenn der User lokal noch keine eigene Wahl getroffen hat.
         if (!this.themeUserChosen && mode.default_theme) {

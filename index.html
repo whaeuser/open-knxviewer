@@ -320,6 +320,7 @@
   <!-- Upload form -->
   <div class="flex-1 flex items-center justify-center p-8">
     <div class="bg-white rounded-2xl shadow-lg p-10 w-full max-w-lg">
+      <div x-show="backUrl" x-cloak class="mb-4"><a x-show="backUrl" x-cloak :href="backUrl" class="inline-flex items-center gap-2 whitespace-nowrap text-sm text-gray-500 hover:text-gray-800 border border-gray-200 rounded-lg px-3 py-1 hover:bg-gray-50">← <span x-text="backLabel"></span></a></div>
       <h1 class="text-2xl font-bold text-gray-800 mb-6 text-center" x-text="appTitle">Open-KNXViewer</h1>
 
       <!-- Error (above drop zone for visibility) -->
@@ -416,7 +417,10 @@
   <!-- Header -->
   <header class="bg-white shadow-sm sticky top-0 z-10">
     <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
-      <h1 class="text-lg font-bold text-gray-800" x-text="projectName"></h1>
+      <div class="flex items-center gap-3 min-w-0">
+        <a x-show="backUrl" x-cloak :href="backUrl" class="inline-flex items-center gap-2 whitespace-nowrap text-sm text-gray-500 hover:text-gray-800 border border-gray-200 rounded-lg px-3 py-1 hover:bg-gray-50">← <span x-text="backLabel"></span></a>
+        <h1 class="text-lg font-bold text-gray-800" x-text="projectName"></h1>
+      </div>
       <div class="flex items-center gap-4">
         <button x-show="project" @click="openSearch()"
                 class="flex items-center gap-2 text-sm text-gray-500 hover:text-gray-800 border border-gray-200 rounded-lg px-3 py-1 hover:bg-gray-50"

@@ -300,3 +300,14 @@ async def test_parse_invalid_file_returns_error(server_client):
         data={"password": ""},
     )
     assert r.status_code in (422, 500)
+
+
+async def test_mode_back_link_from_env(server_client, monkeypatch):
+    r = await server_client.get("/api/mode")
+    assert r.json()["back_url"] == ""
+    monkeypatch.setenv("OPENKNXVIEWER_BACK_URL", "https://portal.example.org/")
+    monkeypatch.setenv("OPENKNXVIEWER_BACK_LABEL", "Portal")
+    d = (await server_client.get("/api/mode")).json()
+    assert d["back_url"] == "https://portal.example.org/" and d["back_label"] == "Portal"
+    monkeypatch.setenv("OPENKNXVIEWER_BACK_URL", "javascript:alert(1)")
+    assert (await server_client.get("/api/mode")).json()["back_url"] == ""

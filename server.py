@@ -343,7 +343,11 @@ def get_mode(request: Request):
             theme = "default"
         branding = None
     title = os.environ.get("OPENKNXVIEWER_TITLE", "").strip()[:60] or "Open-KNXViewer"
-    return {"public": False, "default_theme": theme, "branding": branding, "title": title}
+    back_url = os.environ.get("OPENKNXVIEWER_BACK_URL", "").strip()
+    if not back_url.startswith(("https://", "http://")):
+        back_url = ""
+    back_label = os.environ.get("OPENKNXVIEWER_BACK_LABEL", "").strip()[:30] or "Zurück"
+    return {"public": False, "default_theme": theme, "branding": branding, "title": title, "back_url": back_url, "back_label": back_label}
 
 
 @app.get("/")
