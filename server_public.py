@@ -69,6 +69,7 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
             "font-src 'self' data:; "
             "frame-ancestors https://volt-logik.io https://*.volt-logik.io https://portal.nurdaheim.net https://*.nurdaheim.net;"
         )
+        common.no_cache_for_app_files(request.url.path, response.headers)
         return response
 
 

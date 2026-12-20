@@ -260,3 +260,11 @@ def xlsx_filename(project: dict) -> str:
     project_name = (project.get("info", {}) or {}).get("name") or "knx-projekt"
     safe = re.sub(r"[^A-Za-z0-9_-]+", "_", project_name)
     return f"{safe}.xlsx"
+
+
+def no_cache_for_app_files(path: str, headers) -> None:
+    """Index page and own scripts/styles: always revalidate (ETag), so updates show up at once.
+    Vendored libraries under /static/vendor/ stay cacheable."""
+    if path == "/" or (path.startswith("/static/") and not path.startswith("/static/vendor/")):
+        headers.setdefault("Cache-Control", "no-cache")
+

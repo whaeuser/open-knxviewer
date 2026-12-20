@@ -311,3 +311,8 @@ async def test_mode_back_link_from_env(server_client, monkeypatch):
     assert d["back_url"] == "https://portal.example.org/" and d["back_label"] == "Portal"
     monkeypatch.setenv("OPENKNXVIEWER_BACK_URL", "javascript:alert(1)")
     assert (await server_client.get("/api/mode")).json()["back_url"] == ""
+
+
+async def test_app_files_revalidate(server_client):
+    r = await server_client.get("/static/app.js")
+    assert r.headers.get("cache-control") == "no-cache"
