@@ -183,6 +183,8 @@ The frontend detects the mode automatically via `GET /api/mode`:
 | Annotations | ✓ | — |
 | KNX connection | ✓ | — |
 
+Optional environment variables (both servers): `OPENKNXVIEWER_THEME` (`default` or `voltlogik`) and `OPENKNXVIEWER_TITLE` (name shown in the browser tab and on the start screen, default `Open-KNXViewer`; useful to tell several instances apart).
+
 ---
 
 ## Gateway Configuration

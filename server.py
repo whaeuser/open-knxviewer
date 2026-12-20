@@ -342,7 +342,8 @@ def get_mode(request: Request):
         if theme not in ("default", "voltlogik"):
             theme = "default"
         branding = None
-    return {"public": False, "default_theme": theme, "branding": branding}
+    title = os.environ.get("OPENKNXVIEWER_TITLE", "").strip()[:60] or "Open-KNXViewer"
+    return {"public": False, "default_theme": theme, "branding": branding, "title": title}
 
 
 @app.get("/")

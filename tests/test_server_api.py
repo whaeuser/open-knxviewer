@@ -18,6 +18,13 @@ async def test_mode_returns_private(server_client):
     assert data["public"] is False
     assert data["default_theme"] in ("default", "voltlogik")
     assert "branding" in data
+    assert data["title"] == "Open-KNXViewer"
+
+
+async def test_mode_title_from_env(server_client, monkeypatch):
+    monkeypatch.setenv("OPENKNXVIEWER_TITLE", "Werkstatt")
+    r = await server_client.get("/api/mode")
+    assert r.json()["title"] == "Werkstatt"
 
 
 async def test_chrome_devtools_suppressed(server_client):
